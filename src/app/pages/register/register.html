@@ -1,0 +1,34 @@
+<div class="register-container">
+  <h2>Register</h2>
+
+  <form (ngSubmit)="submit()" #registerForm="ngForm" novalidate>
+    <input type="text" [(ngModel)]="name" name="name" placeholder="Name" required />
+    <input type="email" [(ngModel)]="email" name="email" placeholder="Email" required />
+    <input type="text" [(ngModel)]="address" name="address" placeholder="Address" required />
+    <input type="password" [(ngModel)]="password" name="password" placeholder="Password" required />
+    <input type="password" [(ngModel)]="repeat" name="repeat" placeholder="Repeat Password" required />
+
+    <!-- ✅ Button shows loading state -->
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Registering...' : 'Register' }}
+    </button>
+  </form>
+
+  <!-- ✅ Success/Error Message -->
+  <p *ngIf="msg" 
+   [ngClass]="{'success': msg.startsWith('✅'), 'error': msg.startsWith('❌')}" 
+   class="message">
+  {{ msg }}
+  </p>
+
+  <!-- ✅ Link to login -->
+  <button (click)="goToLogin()">Go to Login</button>
+
+  <!-- ✅ Show registered clients -->
+  <h3>Registered Clients</h3>
+  <ul>
+    <li *ngFor="let client of clients">
+      {{ client.name }} - {{ client.email }} - {{ client.address }}
+    </li>
+  </ul>
+</div>

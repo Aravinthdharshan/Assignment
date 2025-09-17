@@ -1,0 +1,28 @@
+<div style="max-width:600px;margin:20px auto;">
+  <h1>Create Meeting</h1>
+
+  <label>Topic</label>
+  <input [(ngModel)]="topic" placeholder="Enter topic">
+
+  <label>People Count</label>
+  <input type="number" [(ngModel)]="peopleCount" placeholder="Enter number of people">
+
+  <label>Start Time</label>
+  <input type="datetime-local" [(ngModel)]="startTime">
+
+  <div>
+    <button (click)="create()">Create Meeting</button>
+  </div>
+
+  <div class="help">{{msg}}</div>
+
+  <hr>
+
+  <h2>All Meetings</h2>
+  <div *ngFor="let m of meetings" class="meeting-item">
+    <div>
+      <strong>{{m.topic}}</strong> — {{m.peopleCount}} people — {{m.startTime}}
+    </div>
+    <button (click)="delete(m.id)">🗑️ Delete</button>
+  </div>
+</div>

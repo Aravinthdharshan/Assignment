@@ -1,0 +1,15 @@
+<div style="max-width:380px;margin:60px auto;" class="login-box">
+  <h1>Login</h1>
+
+  <label>Email</label>
+  <input [(ngModel)]="email" placeholder="Email" />
+
+  <label>Password</label>
+  <input type="password" [(ngModel)]="password" placeholder="Password" />
+
+  <div>
+    <button (click)="login()">Login</button>
+  </div>
+
+  <div class="help">{{msg}}</div>
+</div>

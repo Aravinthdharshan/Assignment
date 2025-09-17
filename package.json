@@ -1,0 +1,35 @@
+{
+  "name": "meeting-scheduler-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "init": "node db.js --init",
+    "serve:ssr:meeting-scheduler": "node dist/meeting-scheduler/server/server.mjs"
+  },
+  "dependencies": {
+    "@angular/compiler": "^20.2.3",
+    "@angular/compiler-cli": "^20.2.3",
+    "@angular/core": "^20.2.3",
+    "@angular/forms": "^20.2.3",
+    "@angular/router": "^20.2.3",
+    "@angular/ssr": "^20.2.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.3"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.2.1",
+    "@cucumber/cucumber": "^11.3.0",
+    "@types/chai": "^5.2.2",
+    "@types/express": "^5.0.1",
+    "@types/jasmine": "^5.1.9",
+    "chai": "^6.0.1",
+    "cucumber-html-reporter": "^6.0.0",
+    "nodemon": "^3.1.0",
+    "protractor-cucumber-framework": "^7.0.2"
+  }
+}
